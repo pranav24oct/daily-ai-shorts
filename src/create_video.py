@@ -36,6 +36,9 @@ def timestamp(seconds):
 
 
 def create_subtitles(script, duration):
+    if entries:
+    print("Subtitle entries created:", len(entries))
+    print("Subtitle file:", subtitle_file.resolve())
     sentences = split_sentences(script)
 
     if not sentences:
