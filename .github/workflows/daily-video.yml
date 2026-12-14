@@ -1,1 +1,22 @@
 
+name: Daily AI Shorts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test workflow
+        run: echo "Daily AI Shorts workflow is working!"name: Daily AI Shorts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test workflow
+        run: echo "Daily AI Shorts workflow is working!"
