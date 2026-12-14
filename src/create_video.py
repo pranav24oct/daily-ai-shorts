@@ -36,15 +36,12 @@ def timestamp(seconds):
 
 
 def create_subtitles(script, duration):
-    if entries:
-    print("Subtitle entries created:", len(entries))
-    print("Subtitle file:", subtitle_file.resolve())
     sentences = split_sentences(script)
 
     if not sentences:
         raise ValueError("No sentences found in script.")
 
-    # Allocate time according to sentence length.
+    # Allocate time according to sentence length
     weights = [max(len(s), 1) for s in sentences]
     total_weight = sum(weights)
 
@@ -57,6 +54,7 @@ def create_subtitles(script, duration):
         zip(sentences, weights), start=1
     ):
         sentence_duration = duration * weight / total_weight
+
         start = current_time
         end = current_time + sentence_duration
 
@@ -72,6 +70,10 @@ def create_subtitles(script, duration):
         "\n".join(entries),
         encoding="utf-8"
     )
+
+    if entries:
+        print("Subtitle entries created:", len(entries))
+        print("Subtitle file:", subtitle_file.resolve())
 
     return subtitle_file
 
