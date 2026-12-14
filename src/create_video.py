@@ -108,7 +108,7 @@ def create_video():
         "PrimaryColour=&H00FFFFFF,"
         "OutlineColour=&H00101010,"
         "BorderStyle=1,Outline=3,Shadow=1,"
-        "Alignment=2,MarginV=300'"
+        "Alignment=2,MarginV=100'"
     )
 
     command = [
