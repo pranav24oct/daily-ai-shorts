@@ -1,42 +1,34 @@
 
-import subprocess
+import asyncio
 from pathlib import Path
+import edge_tts
 
-def create_video():
-    audio = Path("output/voice.mp3")
-    output = Path("output/final_short.mp4")
+# Voice: Indian English female voice
+VOICE = "en-IN-NeerjaNeural"
 
-    if not audio.exists():
-        raise FileNotFoundError("Voice audio is missing!")
+async def generate_voice():
+    script_file = Path("output/script.txt")
+    audio_file = Path("output/voice.mp3")
 
-    output.parent.mkdir(parents=True, exist_ok=True)
+    if not script_file.exists():
+        raise FileNotFoundError("Script file not found!")
 
-    command = [
-        "ffmpeg", "-y",
-        "-f", "lavfi",
-        "-i", "color=c=0x080f24:s=1080x1920:r=30",
-        "-i", str(audio),
-        "-vf",
-        "drawgrid=width=120:height=120:thickness=2:color=0x19365c@0.8,"
-        "drawbox=x=80:y=180:w=920:h=8:color=0x00d9ff@0.9:t=fill,"
-        "drawbox=x=80:y=1730:w=920:h=8:color=0x00d9ff@0.9:t=fill",
-        "-map", "0:v:0",
-        "-map", "1:a:0",
-        "-shortest",
-        "-c:v", "libx264",
-        "-preset", "veryfast",
-        "-crf", "23",
-        "-c:a", "aac",
-        "-b:a", "128k",
-        "-pix_fmt", "yuv420p",
-        "-movflags", "+faststart",
-        str(output)
-    ]
+    script = script_file.read_text(encoding="utf-8").strip()
 
-    print("Creating technology-themed video...")
-    subprocess.run(command, check=True)
+    if not script:
+        raise ValueError("Script is empty!")
 
-    print("Video created:", output)
+    print("Generating AI voice...")
+
+    communicate = edge_tts.Communicate(
+        text=script,
+        voice=VOICE,
+        rate="+5%"
+    )
+
+    await communicate.save(str(audio_file))
+
+    print(f"Voice generated successfully: {audio_file}")
 
 if __name__ == "__main__":
-    create_video()
+    asyncio.run(generate_voice())
