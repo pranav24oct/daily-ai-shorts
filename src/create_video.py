@@ -55,7 +55,7 @@ def create_subtitles(script, duration):
     ):
         sentence_duration = duration * weight / total_weight
 
-        start = current_time
+         start = max(0, current_time)
         end = current_time + sentence_duration
 
         entries.append(
@@ -109,8 +109,7 @@ def create_video():
         "PrimaryColour=&H00FFFFFF,"
         "OutlineColour=&H00101010,"
         "BorderStyle=1,Outline=3,Shadow=1,"
-       
-        "Alignment=2,MarginV=350'"
+        "Alignment=2,MarginV=300'"
     )
 
     command = [
