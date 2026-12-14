@@ -54,8 +54,7 @@ def create_subtitles(script, duration):
         zip(sentences, weights), start=1
     ):
         sentence_duration = duration * weight / total_weight
-
-         start = max(0, current_time)
+        start = current_time
         end = current_time + sentence_duration
 
         entries.append(
