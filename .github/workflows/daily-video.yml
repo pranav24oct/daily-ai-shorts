@@ -39,9 +39,7 @@ jobs:
       - name: Generate AI voice
         run: python src/generate_voice.py
 
-      - name: Create video
-        env:
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+           - name: Create video
         run: python src/create_video.py
 
       - name: Upload video privately
