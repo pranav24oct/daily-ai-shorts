@@ -32,22 +32,13 @@ jobs:
           pip install -r requirements.txt
 
       - name: Generate script
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python src/generate_script.py
 
       - name: Generate AI voice
         run: python src/generate_voice.py
 
-           - name: Create video
+      - name: Create video
         run: python src/create_video.py
-
-      - name: Upload video privately
-        env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python src/upload_youtube.py
 
       - name: Save generated files
         if: always()
