@@ -95,17 +95,17 @@ def create_video():
     subtitle_path = subtitles.resolve().as_posix()
     subtitle_path = subtitle_path.replace(":", r"\:")
 
-  video_filter = (
-    f"subtitles='{subtitle_path}':"
-    "force_style='FontName=DejaVu Sans,"
-    "FontSize=24,Bold=1,"
-    "PrimaryColour=&H00FFFFFF,"
-    "OutlineColour=&H00000000,"
-    "BorderStyle=1,Outline=3,Shadow=1,"
-    "Alignment=2,MarginV=180'"
-)
+     video_filter = (
+        f"subtitles='{subtitle_path}':"
+        "force_style='FontName=DejaVu Sans,"
+        "FontSize=24,Bold=1,"
+        "PrimaryColour=&H00FFFFFF,"
+        "OutlineColour=&H00000000,"
+        "BorderStyle=1,Outline=3,Shadow=1,"
+        "Alignment=2,MarginV=180'"
+    )
 
-    command = [
+       command = [
         "ffmpeg", "-y",
         "-f", "lavfi",
         "-i", "color=c=0x080f24:s=1080x1920:r=30",
