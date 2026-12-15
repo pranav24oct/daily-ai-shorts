@@ -96,20 +96,13 @@ def create_video():
     subtitle_path = subtitle_path.replace(":", r"\:")
 
     video_filter = (
-        "drawgrid=width=120:height=120:thickness=2:"
-        "color=0x19365c@0.8,"
-        "drawbox=x=80:y=180:w=920:h=8:"
-        "color=0x00d9ff@0.9:t=fill,"
-        "drawbox=x=80:y=1730:w=920:h=8:"
-        "color=0x00d9ff@0.9:t=fill,"
-        f"subtitles='{subtitle_path}':"
-        "force_style='FontName=DejaVu Sans,"
-        "FontSize=20,Bold=1,"
-        "PrimaryColour=&H00FFFFFF,"
-        "OutlineColour=&H00101010,"
-        "BorderStyle=1,Outline=3,Shadow=1,"
-        "Alignment=2,MarginV=100'"
-    )
+    f"subtitles='{subtitle_path}':"
+    "force_style='FontSize=28,"
+    "PrimaryColour=&H00FFFFFF,"
+    "OutlineColour=&H00000000,"
+    "Bold=1,Outline=3,"
+    "Alignment=2,MarginV=150'"
+)
 
     command = [
         "ffmpeg", "-y",
